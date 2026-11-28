@@ -1,26 +1,50 @@
 @import "tailwindcss";
+@import "../styles/theme.css";
+@import "../styles/base.css";
+@import "../styles/components.css";
+@import "../styles/animations.css";
+
+/* dark mode controlled by data-theme="dark" on <html> */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #3d6e9c;
+  --brand-d: #1f5584;
+  --brand-l: #e8f0f7;
+  --bg: #fff;
+  --bg2: #f4f8fb;
+  --text: #14293d;
+  --muted: #5b7186;
+  --line: #dbe6ef;
+  --card: #fff;
+  --shadow: 0 10px 30px rgba(31, 85, 132, 0.12);
+}
+
+[data-theme="dark"] {
+  --brand: #6fa3d1;
+  --brand-d: #9cc4e8;
+  --brand-l: #1a2d40;
+  --bg: #0c1722;
+  --bg2: #101f2d;
+  --text: #e8f0f7;
+  --muted: #9bb0c3;
+  --line: #223649;
+  --card: #132434;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--brand);
+  --color-brand-d: var(--brand-d);
+  --color-brand-l: var(--brand-l);
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --font-sans: var(--font-montserrat);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { background: var(--bg); color: var(--text); }

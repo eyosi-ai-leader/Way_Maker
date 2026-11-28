@@ -1,0 +1,44 @@
+/* Design tokens. Change colors here and the whole site updates. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --brand: #3d6e9c;
+  --brand-d: #2b628f;
+  --brand-l: #eaf3fc;
+  --bg: #fff;
+  --bg2: #f3f8fd;
+  --text: #24425e;
+  --muted: #64809a;
+  --line: #d6e5f3;
+  --card: #fff;
+  --shadow: 0 14px 36px rgba(61, 110, 156, 0.14);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --brand: #6fa3d1;
+  --brand-d: #9cc4e8;
+  --brand-l: #16314b;
+  --bg: #0b1b2e;
+  --bg2: #0f2339;
+  --text: #e6f0fa;
+  --muted: #9db6cc;
+  --line: #24445f;
+  --card: #132d47;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* Exposes the tokens as Tailwind utilities: text-muted, border-line, bg-brand ... */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-d: var(--brand-d);
+  --color-brand-l: var(--brand-l);
+  --color-background: var(--bg);
+  --color-background-alt: var(--bg2);
+  --color-foreground: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --shadow-soft: var(--shadow);
+}

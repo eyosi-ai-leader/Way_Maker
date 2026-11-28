@@ -1,0 +1,64 @@
+@keyframes float {
+  50% {
+    transform: translateY(-12px) rotate(-2deg);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate(40px, 30px) scale(1.12);
+  }
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* This file must stay AFTER components.css so .rv wins over .card transitions */
+@layer components {
+  .panel {
+    animation: panel-in 0.35s;
+  }
+  .rv {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+    transition: 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .rv.in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .rv:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+  .rv:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
